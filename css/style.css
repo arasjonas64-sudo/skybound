@@ -58,3 +58,5 @@ h1{font:600 40px/1.05 var(--c);text-wrap:balance}h2{font:600 24px/1.15 var(--c)}
 .stars{display:flex;align-items:center;gap:12px}.stars b{font-size:30px;line-height:1;color:var(--y);letter-spacing:2px}.stars span{color:#d5e2df}
 @media(max-height:820px){.kinds{bottom:168px}}
 @media(prefers-reduced-motion:reduce){.ask{animation:none}}
+
+.fade{position:absolute;inset:0;background:#000;display:grid;place-content:center;justify-items:center;gap:6px;opacity:0;transition:opacity .6s;pointer-events:none;color:var(--ink);font:500 20px var(--c)}.fade b{font:600 40px var(--c)}.fade.on{opacity:1}

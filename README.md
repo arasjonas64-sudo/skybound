@@ -8,7 +8,7 @@ You can fly around one of them or from any city to any other.
 
 ## Missions
 
-Choose Mission in the menu and press Play. What happens is a surprise: storms, a broken wing, no engines, a tornado, a landing on the water, people who need help. Finishing one pays far more than normal flying.
+Choose Mission in the menu and press Play. It starts as a normal flight from one city to another, and somewhere on the way something happens. What it is is random: storms, a broken wing, no engines, a tornado, a landing on the water, people who need help. Finishing one pays far more than normal flying.
 
 ## Controls (all can be changed in Settings)
 
