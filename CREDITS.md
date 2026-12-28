@@ -81,6 +81,8 @@ Made with Piper (github.com/rhasspy/piper, MIT), LibriTTS speakers 8 (tower), 14
 ## Software and fonts
 
 - three.js, MIT (vendor/three-LICENSE.txt)
+- trystero 0.27.0 by Dan Motzenbecker, MIT, with noble-secp256k1 by Paul Miller, MIT (vendor/trystero/LICENSE.txt): connects the players of a party. It uses free public Nostr relays and the public STUN servers of Google and Cloudflare to find the other players; after that the players' computers talk to each other directly
+- The sounds of the fight (gun, missile, explosion, warnings) are made by the game itself in js/game/audio.js
 - Barlow and Barlow Condensed by Jeremy Tribby, B612 Mono by the B612 project / Airbus: SIL Open Font License 1.1
 
 ## What is exact and what is approximated

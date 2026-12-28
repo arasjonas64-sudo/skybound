@@ -10,6 +10,15 @@ You can fly around one of them or from any city to any other.
 
 Choose Mission in the menu and press Play. It starts as a normal flight from one city to another, and somewhere on the way something happens. What it is is random: storms, a broken wing, no engines, a tornado, a landing on the water, people who need help. Finishing one pays far more than normal flying.
 
+## Playing with friends
+
+Press Play with friends, make a party and send the link or the 6 letter code to your friends (up to 8 players). Then choose:
+
+- Fly together: everybody starts on the same runway with their own plane, and you see each other in the sky and on the map.
+- Fight: everybody gets a fighter jet for free. Space shoots, Enter fires a missile when the circle is red, X escapes from a missile. The first with 5 points wins.
+
+No account and no server is needed. The computers connect to each other directly, so only play with people you know. Some school or work networks block this kind of connection.
+
 ## Controls (all can be changed in Settings)
 
 Ten of the aircraft can wear the paint of different airlines: choose one when you buy, change it later for free.
