@@ -1,17 +1,29 @@
 # Skybound
 
-A free 3D flying game. 34 planes, 18 cities with their real airports, passengers, flips, fighter jets, day and night, any weather.
+Pick an aircraft, pick the time and the weather (or leave them random), and fly. Every minute in the air earns money, a good landing
+earns more, and money buys better aircraft. 37 aircraft and 18 cities with
+their real airports: Vilnius (where you start), London, New York, Paris, Barcelona, Nice, Rome, Zurich, Amsterdam, Copenhagen,
+Riga, Dubai, Los Angeles, San Francisco, Tokyo, Sydney, Singapore and St. Maarten.
+You can fly around one of them or from any city to any other.
 
-**Play: https://arasjonas64-sudo.github.io/skybound/**
+## Missions
 
-You need a computer (Mac or Windows) with a keyboard. Chrome or Edge works best.
+Choose Mission in the menu and press Play. What happens is a surprise: storms, a broken wing, no engines, a tornado, a landing on the water, people who need help. Finishing one pays far more than normal flying.
 
-- Hold **Shift** for full power. When you are fast enough, hold **S** to lift off. Hold **F** for less power.
-- **A** and **D** turn, **S** climbs, **W** descends.
-- **B** or **Space** brakes. **Z** is the autopilot. **L** shows the way to a runway. **C** changes the camera.
-- **T** asks the tower (extra money). **X** does a flip in stunt planes and fighters.
+## Controls (all can be changed in Settings)
 
-If it is not smooth: Settings, Picture, choose lower Graphics.
+Ten of the aircraft can wear the paint of different airlines: choose one when you buy, change it later for free.
 
-Skybound is free software (GNU GPL version 2, LICENSE.txt). Sources and licences of all models, sounds and maps: CREDITS.md.
-It is not connected to any airline, airport or plane maker.
+W / S nose down / up, A / D turn, Shift more power, Ctrl less power, B or Space brake (wheels on the ground, air brake in flight). The arrow keys also steer.
+Z autopilot, L show me the way to land, C camera, M map, K skip ahead, T ask the tower (extra money), X flip and N smoke (stunt planes and fighters), H hide the display, P or Esc pause.
+Hold the mouse button to look around. A gamepad works too. Flaps, wheels and lights work by themselves.
+
+## For developers
+
+- `node server.js 8123` runs the game in a browser. `node tools/build_desktop.mjs <electron folder> <out>` builds the desktop program.
+- Aircraft: js/aircraft/specs.js and a model folder in assets/aircraft (tools/build_aircraft.py)
+- Airports: js/core/geo.js, js/nav/runways.js, tools/geo.py. Data: tools/fetch_region.py, build_airport.py, build_terrain.py, build_near.py
+- After changing assets run: node tools/manifest.js
+- Tests: `node --import ./test/hook.mjs test/fly.mjs b738` flies a whole circuit (DEP=EGLL for another airport), `node test/buttons.js menu|flight|end <out>` clicks every button.
+
+Sources and licences: CREDITS.md.

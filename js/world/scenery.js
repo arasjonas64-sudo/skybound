@@ -24,7 +24,7 @@ export function buildingMaterial(env, v = {}) {
     fnormal: '{ vec3 N=normalize(vNw); vec3 T=N.y>0.99?vec3(1.0,0.0,0.0):normalize(vec3(N.z,0.0,-N.x)); vec3 B=cross(N,T); float k=exp(-length(vRel)/500.0)*(gl_FrontFacing?1.0:0.0); normal=normalize(normal+(viewMatrix*vec4((T*gBn.x+B*gBn.y)*1.15*k,0.0)).xyz); }',
     femis: '{ float w=vK.z<0.5?gLit*smoothstep(0.25,0.8,uNight):0.0; float r=h2(vec2(floor(vF.y),sd*91.0)); totalEmissiveRadiance+=mix(vec3(1.0,0.70,0.36),vec3(0.86,0.93,1.0),step(0.72,fract(sd*7.3+r)))*w*step(0.16,r)*(0.6+1.3*r)*(0.5+diffuseColor.g*2.0); if(vK.z<0.5) totalEmissiveRadiance+=vec3(1.0,0.62,0.28)*diffuseColor.rgb*uNight*0.16*exp(-max(vF.y,0.0)*0.9); }' });
 }
-const ZONE = { EYVI: 'N', EKCH: 'N', EHAM: 'N', LSZH: 'N', EGLL: 'U', LFPG: 'F', LEBL: 'S', LFMN: 'S', LIRF: 'S', KJFK: 'A', EVRA: 'N', OMDB: 'D', KLAX: 'P', KSFO: 'S', RJTT: 'F', YSSY: 'S', WSSS: 'T', TNCM: 'T' };
+const ZONE = { EYVI: 'N', EKCH: 'N', EHAM: 'N', LSZH: 'N', EGLL: 'U', LFPG: 'F', LEBL: 'S', LFMN: 'S', LIRF: 'S', KJFK: 'A', EVRA: 'N', OMDB: 'D', KLAX: 'P', KSFO: 'S', RJTT: 'F', YSSY: 'S', WSSS: 'T', TNCM: 'T', LSGS: 'N' };
 /** how the houses look where it differs from the trees */
 const STYLE = { OMDB: 'D', KLAX: 'S', KSFO: 'A', RJTT: 'J', WSSS: 'J', TNCM: 'S', YSSY: 'S' };
 const FRONT = {

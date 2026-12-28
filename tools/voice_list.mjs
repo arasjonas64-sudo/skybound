@@ -1,3 +1,3 @@
 // lists every sentence the tower can say: node --import ./test/hook.mjs tools/voice_list.mjs out.json
-import fs from 'fs'; import { SAY, welcome, ahead } from '../js/game/flight.js'; import { AIRPORTS } from '../js/core/geo.js';
-const L = [...Object.values(SAY).flat(), ...Object.values(AIRPORTS).flatMap(a => [welcome(a.city), ahead(a.city)])]; fs.writeFileSync(process.argv[2], JSON.stringify({ twr: L })); console.log(L.length, 'sentences');
+import fs from 'fs'; import { SAY, welcome, ahead } from '../js/game/flight.js'; import { AIRPORTS } from '../js/core/geo.js'; import { LINES } from '../js/game/mission.js';
+const L = [...Object.values(SAY).flat(), ...Object.values(AIRPORTS).flatMap(a => [welcome(a.city), ahead(a.city)])]; const O = { twr: L, may: [], sar: [] }; for (const [w, ...q] of Object.values(LINES)) for (const t of q) if (!O[w].includes(t)) O[w].push(t); fs.writeFileSync(process.argv[2], JSON.stringify(O)); console.log(Object.entries(O).map(([k, v]) => k + ' ' + v.length).join(', '));

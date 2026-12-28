@@ -11,6 +11,7 @@ export class Career {
   saveSet() { store.set(SKEY, JSON.stringify(this.set)); }
   reset() { store.del(KEY); this.d = this.fresh(); this.save(); }
   get money() { return this.d.money; }
+  unlockAll() { for (const id in SPECS) this.d.owned[id] ||= {}; this.save(); }
   own(id) { return !!this.d.owned[id] || !!(this.set && this.set.admin); } mine(id) { return !!this.d.owned[id]; } spec(id = this.d.sel) { return SPECS[id]; }
   /** the airline whose paint this aircraft wears */
   liv(id) { return (this.d.owned[id] || {}).liv || (this.d.livs || {})[id] || ''; }

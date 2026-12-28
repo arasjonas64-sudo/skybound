@@ -22,7 +22,11 @@ export const AIRPORTS = {
   YSSY: { icao: 'YSSY', name: 'Sydney Kingsford Smith', city: 'Sydney', country: 'Australia', lat: -33.9461, lon: 151.1772, elev: 20 * FT, magvar: 12.6, over: 'AUS', entry: 110, sea: 1, centre: 1 },
   WSSS: { icao: 'WSSS', name: 'Singapore Changi', city: 'Singapore', country: 'Singapore', lat: 1.3592, lon: 103.9894, elev: 20 * FT, magvar: 0, over: 'SEA', centre: 1 },
   TNCM: { icao: 'TNCM', name: 'Princess Juliana', city: 'St. Maarten', country: 'Caribbean', lat: 18.041, lon: -63.1089, elev: 14 * FT, magvar: -14.5, over: 'CAR', wind: 100, entry: 250, sea: 1 },
+  // the Swiss Alps: only missions go there, it is in no menu. snowY: height above which snow lies all year
+  LSGS: { icao: 'LSGS', name: 'Swiss Alps', city: 'Swiss Alps', country: 'Switzerland', lat: 46.2196, lon: 7.3268, elev: 1581 * FT, magvar: 3, over: 'EUR', hidden: 1, snowY: 1150 },
 };
+/** the cities a player can choose */
+export const CITIES = Object.keys(AIRPORTS).filter(k => !AIRPORTS[k].hidden);
 export function scaleAt(lat) {
   const r = lat * D2R;
   return { ky: 111132.954 - 559.822 * Math.cos(2 * r) + 1.175 * Math.cos(4 * r), kx: 111412.84 * Math.cos(r) - 93.5 * Math.cos(3 * r) };

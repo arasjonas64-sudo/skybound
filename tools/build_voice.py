@@ -2,7 +2,7 @@
 import sys, json, io, wave, subprocess, os, numpy as np
 from piper import PiperVoice, SynthesisConfig
 V = json.load(open(sys.argv[1])); D = sys.argv[2]; role = sys.argv[3]
-M = dict(gnd=('en-gb-southern_english_female-low', .92, None), twr=('en-us-libritts-high', 1.3, 8), app=('en-us-libritts-high', .92, 14), pilot=('en-us-libritts-high', .95, 52), traf=('en-us-libritts-high', .9, 20))[role]
+M = dict(gnd=('en-gb-southern_english_female-low', .92, None), twr=('en-us-libritts-high', 1.3, 8), app=('en-us-libritts-high', .92, 14), pilot=('en-us-libritts-high', .95, 52), traf=('en-us-libritts-high', .9, 20), may=('en-us-libritts-high', 1.12, 52), sar=('en-us-libritts-high', 1.18, 14))[role]
 import onnxruntime as ort
 v = PiperVoice.load(f'{D}/{M[0]}.onnx'); sr = v.config.sample_rate; cfg = SynthesisConfig(length_scale=M[1], speaker_id=M[2]); out = []; idx = {}; pos = 0.0; SR = 22050
 def trim(a):

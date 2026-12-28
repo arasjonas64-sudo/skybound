@@ -43,6 +43,9 @@ CF.update({
 'l39':dict(dir='l39',xml='Models/l39.xml',skip=ARM,skipobj=[r'nav_light_(green|red)']),
 'v22':dict(dir='Osprey',xml='Models/MV-22.xml',skip=ARM,roots=[('Aircraft/V-22/',D+'Osprey/')]),
 'connie':dict(dir='Lockheed1049',xml='Models/Lockheed1049_twa.xml',skip=ARM),
+'xb70':dict(dir='rare_XB-70/XB-70-master',xml='Models/XB-70.xml',skip=ARM+[r'Chutes',r'Explosion',r'[Ff]lame'],roots=[('Aircraft/XB-70/',D+'rare_XB-70/XB-70-master/')]),
+'yf23':dict(dir='rare_YF-23/YF-23-master',xml='Models/YF-23-model.xml',skip=ARM+[r'[Mm]arker'],roots=[('Aircraft/YF-23/',D+'rare_YF-23/YF-23-master/')]),
+'shuttle':dict(dir='rare_SpaceShuttle/SpaceShuttle-master',xml='Models/SpaceShuttle.xml',skip=ARM+[r'srb',r'external',r'solid',r'ISS',r'Launchpad',r'Parachute',r'damage',r'PayloadBay',r'Artwork',r'cockpit',r'[Ll]ights/',r'et/',r'RHC',r'TailCone',r'boom',r'Thruster'],skipobj=[r'Bounding_box'],roots=[('Aircraft/SpaceShuttle/',D+'rare_SpaceShuttle/SpaceShuttle-master/')]),
 })
 def build(k):
     f=CF[k]; r=D+f['dir']

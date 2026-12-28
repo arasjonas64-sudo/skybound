@@ -44,6 +44,9 @@ or approved by, any of them.
 | Super Constellation | github.com/FGMEMBERS/Lockheed1049 | see repository history |
 | Airbus Beluga | github.com/FGMEMBERS/A300-600ST | Pierre Duval |
 | Antonov An-225 Mriya | github.com/FGMEMBERS/An-225 | HerbyW, firefly, Lee Elliott |
+| XB-70 Valkyrie | github.com/FGMEMBERS/XB-70 | Pierre Duval, Lionel Adam |
+| YF-23 | github.com/FGMEMBERS/YF-23 | Lee Elliott |
+| Space Shuttle (outside only) | github.com/FGMEMBERS/SpaceShuttle | NASA (public domain), Herbert Wagner, Richard Harrison, Wayne Bragg, japreja, Thorsten Renk |
 | Santa's Sleigh | github.com/FGMEMBERS/santa | see repository history |
 | Other and parked traffic (A320, A321, A330, A350, A380, 737, 747, 777, 787, E190, CRJ900, Dash 8, ATR 72, small aircraft) with airline paint | FlightGear base data, AI aircraft, gitlab.com/flightgear/fgdata | FlightGear contributors |
 
@@ -63,6 +66,7 @@ The paint pictures were enlarged and sharpened from the originals, and the panel
 - Runways, taxiways, stands, signs and lights: airport data (apt.dat) from the X-Plane Scenery Gateway as shipped with FlightGear (GPL v2).
 
 - The palm tree picture was drawn for this game (tools/palm.py).
+- Rescue trucks, boats, life raft, mountain huts, birds and tornado in the missions: made for this game (js/game/props.js).
 
 ## Landscape
 
@@ -70,9 +74,9 @@ The paint pictures were enlarged and sharpened from the originals, and the panel
 - Building footprints (all small houses near the airports as simple shapes, tools/build_houses.py), heights where known, and roads: Overture Maps Foundation, © OpenStreetMap contributors (ODbL).
 - Terrain height: Terrain Tiles on AWS (Mapzen / Tilezen), with data from SRTM (NASA / USGS), EU-DEM (Copernicus) and other sources listed at github.com/tilezen/joerd/blob/master/docs/attribution.md.
 
-## Tower voice
+## Radio voices
 
-Made with Piper (github.com/rhasspy/piper, MIT), LibriTTS speaker 8 (OpenSLR 60, CC BY 4.0). The recordings in assets/voice are shared under CC BY 4.0.
+Made with Piper (github.com/rhasspy/piper, MIT), LibriTTS speakers 8 (tower), 14 (rescue service) and 52 (other pilots) (OpenSLR 60, CC BY 4.0). The recordings in assets/voice are shared under CC BY 4.0.
 
 ## Software and fonts
 

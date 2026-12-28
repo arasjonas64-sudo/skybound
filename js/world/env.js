@@ -40,7 +40,7 @@ export class Env {
   constructor() {
     const v = (x) => ({ value: x });
     this.u = { uSunDir: v(new THREE.Vector3(0, 1, 0)), uSunCol: v(C(0xffffff)), uZenith: v(C(0)), uHorizon: v(C(0)), uGroundCol: v(C(0x445544)), uHaze: v(0), uOvercast: v(0), uFlash: v(0), uSunVis: v(1),
-      uFogB: v(1e-5), uFogH: v(1400), uMistB: v(0), uMistTop: v(300), uCamY: v(0), uCamPos: v(new THREE.Vector3()), uTime: v(0), uWet: v(0), uSnow: v(0), uNight: v(0), uRain: v(0), uWindV: v(new THREE.Vector2(3, 1)),
+      uFogB: v(1e-5), uFogH: v(1400), uMistB: v(0), uMistTop: v(300), uCamY: v(0), uCamPos: v(new THREE.Vector3()), uTime: v(0), uWet: v(0), uSnow: v(0), uSnowY: v(1e5), uNight: v(0), uRain: v(0), uWindV: v(new THREE.Vector2(3, 1)),
       uNoise: v(null), uCloud: v(new THREE.Vector4(1200, 2600, .4, 1)), uCloud2: v(new THREE.Vector4(0, 0, 0, 0)), uCloudOff: v(new THREE.Vector2()), uOrigin: v(new THREE.Vector3()) };
     this.sunLight = new THREE.DirectionalLight(0xffffff, 3); this.hemi = new THREE.HemisphereLight(0xffffff, 0x556655, .4); this.hour = 14; this.sunEl = 40; this.sunAz = 220; this.day = 150;
     this.w = { cover: .3, dark: 0, vis: 40000, mist: 0 };
@@ -53,7 +53,7 @@ export class Env {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRel; varying vec3 vWp; uniform vec3 uCamPos,uOrigin;' + (o.vhead || ''))
         .replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 w_=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n w_=instanceMatrix*w_;\n#endif\n w_=modelMatrix*w_; vRel=w_.xyz-uCamPos; vWp=w_.xyz+uOrigin; }' + (o.vmain || ''));
       if (o.vbegin) s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + o.vbegin);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRel; varying vec3 vWp; uniform float uTime,uWet,uSnow,uNight,uRain; uniform vec2 uWindV;\n' + SKY_GLSL + FOG_GLSL + CLOUD_SHADE_GLSL + (o.fhead || ''))
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRel; varying vec3 vWp; uniform float uTime,uWet,uSnow,uSnowY,uNight,uRain; uniform vec2 uWindV; float sn0_(){ return uSnow; }\n#define uSnow max(sn0_(),0.95*smoothstep(uSnowY-170.0,uSnowY+260.0,vWp.y))\n' + SKY_GLSL + FOG_GLSL + CLOUD_SHADE_GLSL + (o.fhead || ''))
         .replace('#include <opaque_fragment>', (o.fout || '') + '\n#include <opaque_fragment>\n gl_FragColor.rgb=applyHaze(gl_FragColor.rgb,vRel);');
       if (o.fmap) s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', o.fmap);
       if (o.frough) s.fragmentShader = s.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n' + o.frough);

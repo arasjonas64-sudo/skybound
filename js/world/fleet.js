@@ -16,6 +16,7 @@ export const FLEET = {
   LEBL: F_('a320_Vueling a320_Vueling b738_Ryanair a320_Iberia a320_EasyJet a321_Wizz b738_AirEuropa a320_Lufthansa', 'b77w_Emirates a359_Singapore a332_Delta a332_Turkish b77w_American', 'a388_Emirates', 'at76_Hop'),
   LFMN: F_('a320_EasyJet a320_AirFrance a321_AirFrance e190_Hop b738_Transavia a320_BritishAirways a320_Lufthansa b738_Norwegian', 'b77w_Emirates a332_Delta a332_AirFrance', 'a388_Emirates', 'at76_AirCorsica at76_Hop'),
   LIRF: F_('a320_Alitalia e190_Alitalia a320_Alitalia b738_Ryanair a320_Vueling a320_EasyJet a320_Aegean b738_TurkishAirlines', 'b77w_Emirates a332_Delta b77w_AirFrance a359_Qatar b789_UnitedAirlines', 'a388_Emirates', 'at76_Hop'),
+  LSGS: F_('e190_Helvetic', 'a320_Swiss', 'a320_Swiss', 'dh4_Luxair'),
   LSZH: F_('a320_Swiss e190_Helvetic a320_Swiss a320_Lufthansa a320_AustrianAirlines b738_Tuifly a320_BritishAirways cr9_LufthansaCityline', 'b77w_Swiss b77w_Emirates a359_Singapore a332_Delta', 'a388_SingaporeAirlines a388_Emirates', 'dh4_Austrian dh4_Luxair'),
   EHAM: F_('b738_KLM e190_KLM b738_KLM b738_Transavia a320_EasyJet a320_Vueling a320_Lufthansa b738_Tuifly', 'b77w_KLM b789_KLM a332_KLM b744_KLM a332_Delta', 'a388_Emirates b744_KLM', 'dh4_Luxair'),
   EKCH: F_('a320_SAS b738_SAS a320_SAS b738_Norwegian cr9_Scandinavian a320_EasyJet a320_Finnair dh4_Wideroe', 'a359_SAS a332_Turkish a359_Singapore a359_SAS', 'a388_Emirates', 'at76_ScandinavianAirlines'),

@@ -18,7 +18,7 @@ export class Terrain {
     m.userData.u = { uWater: { value: water }, uGrass: { value: this.grass }, uDet: { value: this.env.ground }, uWuv: { value: wuv }, uHole: { value: o.holes || [new THREE.Vector4(9, 9, 9, 9), new THREE.Vector4(9, 9, 9, 9)] }, uGain: { value: o.gain ?? 1 }, uNearK: { value: o.near ? 1 : 0 }, uDry: this.dryU ||= { value: 0 } };
     this.env.apply(m, { key: 'ground', shade: true, uniforms: m.userData.u, vhead: 'varying vec2 vG;', vmain: '\nvG=uv;', fhead: GROUND_HEAD + ' float hN(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }',
       fmap: /* glsl */`for(int i=0;i<2;i++){ vec4 H=uHole[i]; vec2 g=vG*uWuv.xy+uWuv.zw; if(g.x>H.x&&g.x<H.z&&g.y>H.y&&g.y<H.w) discard; }
-      vec3 tx=texture2D(map,vMapUv).rgb; float dd=length(vRel); vec2 gg=vG*uWuv.xy+uWuv.zw; float wm=texture2D(uWater,gg).r; gW=smoothstep(0.38,0.62,wm);
+      vec3 tx=texture2D(map,vMapUv).rgb; float dd=length(vRel); vec2 gg=vG*uWuv.xy+uWuv.zw; float wm=texture2D(uWater,gg).r; gW=smoothstep(0.38,0.62,wm)*(1.0-smoothstep(uSnowY+180.0,uSnowY+420.0,vWp.y));
       vec2 P=vWp.xz; float nA=textureLod(uNoise,vec3(P/190.0,0.2),0.0).r-0.5, nB=textureLod(uNoise,vec3(P/31.0,0.7),0.0).g-0.5;
       { float l=dot(tx,vec3(0.3,0.59,0.11))+1e-4; // red and violet smears of the satellite become soil and stone, neon green becomes grass
         float bg=clamp((tx.g-tx.b)/l,0.0,1.0); vec3 dry=mix(l*vec3(1.00,1.00,0.93),l*vec3(0.94,1.07,0.50),smoothstep(0.10,0.34,bg)); tx=mix(tx,dry,0.86*(1.0-uDry)*smoothstep(-0.04,0.16,(tx.r-tx.g)/l)); tx=mix(tx,l*vec3(1.0,1.0,0.94),0.9*(1.0-uDry*0.8)*smoothstep(-0.04,0.10,(min(tx.r,tx.b)-tx.g)/l)); tx=mix(tx,l*vec3(0.80,1.13,0.42),0.86*smoothstep(0.02,0.16,(tx.g-max(tx.r,tx.b))/l)); }
@@ -31,7 +31,7 @@ export class Terrain {
       float fd=exp(-dd/900.0),gl=g0.r*K*0.085; tx*=clamp(m,0.18,2.4)*(1.0+nA*0.30*exp(-dd/9000.0)+nB*0.22*exp(-dd/1500.0));
       gGn=((g0.ga*2.0-1.0)*0.95+(g1.ga*2.0-1.0)*0.55)*wg+(so.ga*2.0-1.0)*0.8*ws+(ub.ga*2.0-1.0)*0.35*wu; gGn+=(wo.ga*2.0-1.0)*0.55*wood*smoothstep(100.0,700.0,dd); gGn*=(1.0-gW)*(1.0-0.7*uSnow);
       tx*=uGain; { float lm=dot(tx,vec3(0.3,0.59,0.11)); tx=max(vec3(0.0),mix(vec3(lm),tx,1.10)); tx*=0.86/(1.0+max(0.0,lm-0.16)*2.6); } tx=mix(tx,tx*vec3(0.62,0.60,0.58),uWet*0.65); 
-      float sn=smoothstep(0.15,0.75,uSnow*1.35+nA*0.8+(gl-0.08)*1.5*fd-0.28); tx=mix(tx,vec3(0.80,0.83,0.88),sn*uSnow);
+      float sn=smoothstep(0.15,0.75,uSnow*1.35+nA*0.8+(gl-0.08)*1.5*fd-0.28); if(uSnowY<9000.0&&sn>0.0){ /* rock shows where it is too steep for snow */ vec3 nw=inverseTransformDirection(normalize(vNormal),viewMatrix); float st=smoothstep(0.58,0.80,nw.y+nA*0.28+nB*0.10); tx=mix(tx,vec3(0.17,0.165,0.16)*(0.75+0.7*m*0.6),(1.0-st)*0.8); sn*=mix(0.12,1.0,st); } tx=mix(tx,vec3(0.80,0.83,0.88),sn*uSnow);
       vec3 wc=mix(tx*0.22,vec3(0.008,0.026,0.036),0.55); tx=mix(tx,wc,gW); diffuseColor.rgb*=tx;`,
       frough: 'roughnessFactor=mix(mix(0.97,0.72,uWet*0.8),0.10,gW); metalnessFactor=0.0;',
       femis: /* street lamps where the ground picture shows a town */ `if(uNight>0.02&&gW<0.5){ float dl=length(vRel); vec3 t=textureLod(map,vMapUv,3.0).rgb; float L=dot(t,vec3(0.3,0.59,0.11))+1e-4; float ur=(1.0-smoothstep(0.03,0.17,(t.g-max(t.r,t.b))/L))*(1.0-smoothstep(0.16,0.42,(t.r-t.b)/L))*smoothstep(0.035,0.08,L);

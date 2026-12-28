@@ -35,7 +35,7 @@ def region(a):
         Q=np.minimum(Q,cKDTree(V).query(np.stack([X.ravel(),Z.ravel()],1))[0].reshape(X.shape)); w=np.clip((Q-300)/1500,0,1); w=w*w*(3-2*w); e=AP[a]['elev']*.3048; d=e*(1-w)+d*w
     if not big:   # meet the coarser ground at the edge
         n=14; I,J=np.meshgrid(np.arange(n1),np.arange(n0)); e=np.minimum(np.minimum(I,n1-1-I),np.minimum(J,n0-1-J)); w=np.clip((e-2)/n,0,1); LO,LA=np.meshgrid(lo,la); d=d*w+grid_at(outer(a),LO,LA)*(1-w)
-    u=6 if big or wide else 10; (np.round(d*u).astype('<i2')).tofile(O+f'{a}_dem.bin')
+    u=6 if big or wide else 7 if d.max()>3200 else 10; (np.round(d*u).astype('<i2')).tofile(O+f'{a}_dem.bin')
     json.dump(dict(bbox=[round(v,6) for v in box],nx=nx,ny=ny,dem=[n1,n0],u=u),open(O+f'{a}.json','w')); print(a,im.shape,im.mean((0,1)).round(),'height',d.min().round(1),d.max().round(1),round(sum(os.path.getsize(O+f) for f in os.listdir(O) if f.startswith(a+'_') and (wide or '_w' not in f))/1e6,1),'MB',flush=True)
 if __name__=="__main__":
     for a in sys.argv[1:]: region(a)

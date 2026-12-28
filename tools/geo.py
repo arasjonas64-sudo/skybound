@@ -5,7 +5,8 @@ AP=dict(EHAM=dict(lat=52.3125,lon=4.7580,elev=-11),EKCH=dict(lat=55.6130,lon=12.
  LFPG=dict(lat=49.0090,lon=2.5610,elev=392),LEBL=dict(lat=41.2970,lon=2.0840,elev=14),LFMN=dict(lat=43.6603,lon=7.2158,elev=12),
  LIRF=dict(lat=41.8040,lon=12.2510,elev=14),LSZH=dict(lat=47.4640,lon=8.5500,elev=1416),
  EVRA=dict(lat=56.9236,lon=23.9711,elev=34),OMDB=dict(lat=25.2528,lon=55.3644,elev=62),KLAX=dict(lat=33.9425,lon=-118.4081,elev=125),KSFO=dict(lat=37.6189,lon=-122.3750,elev=13),
- RJTT=dict(lat=35.5523,lon=139.7797,elev=35),YSSY=dict(lat=-33.9461,lon=151.1772,elev=20),WSSS=dict(lat=1.3592,lon=103.9894,elev=20),TNCM=dict(lat=18.0410,lon=-63.1089,elev=14))
+ RJTT=dict(lat=35.5523,lon=139.7797,elev=35),YSSY=dict(lat=-33.9461,lon=151.1772,elev=20),WSSS=dict(lat=1.3592,lon=103.9894,elev=20),TNCM=dict(lat=18.0410,lon=-63.1089,elev=14),
+ LSGS=dict(lat=46.2196,lon=7.3268,elev=1581))
 def proj(a):
     A=AP[a]; kx,ky=scale(a); return lambda la,lo:((lo-A['lon'])*kx,-(la-A['lat'])*ky)
 def scale(a):
