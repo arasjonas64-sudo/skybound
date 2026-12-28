@@ -8,7 +8,7 @@ You can fly around one of them or from any city to any other.
 
 ## Missions
 
-Choose Mission in the menu and press Play. It starts as a normal flight from one city to another, and somewhere on the way something happens. What it is is random: storms, a broken wing, no engines, a tornado, a landing on the water, people who need help. Finishing one pays far more than normal flying.
+Choose Mission in the menu and press Play. It starts as a normal flight from one city to another, and somewhere on the way something happens. What it is is random, and no two are alike: a warzone, a secret flight at night, an air race, a plane thief, a volcano, giant waves, a hidden meadow between high mountains, a dark airport, somebody who storms into the cockpit, and many more. The same one does not come back before you have seen the others. If a mission needs a certain plane, it is lent to you. Finishing one pays far more than normal flying, and the hard ones pay most.
 
 ## Playing with friends
 
