@@ -14,7 +14,7 @@ Choose Mission in the menu and press Play. What happens is a surprise: storms, a
 
 Ten of the aircraft can wear the paint of different airlines: choose one when you buy, change it later for free.
 
-W / S nose down / up, A / D turn, Shift more power, Ctrl less power, B or Space brake (wheels on the ground, air brake in flight). The arrow keys also steer.
+W / S nose down / up, A / D turn, Shift more power, F less power (Ctrl in the Windows program), B or Space brake (wheels on the ground, air brake in flight). The arrow keys also steer.
 Z autopilot, L show me the way to land, C camera, M map, K skip ahead, T ask the tower (extra money), X flip and N smoke (stunt planes and fighters), H hide the display, P or Esc pause.
 Hold the mouse button to look around. A gamepad works too. Flaps, wheels and lights work by themselves.
 
